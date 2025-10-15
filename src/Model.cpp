@@ -105,6 +105,9 @@ void SchellingModel::doPerTick(){
 	}
 	if (currentTick==1 || currentTick==stopAt) //print at the beginning and the end of the simulation
 			printToScreen();
+			if (avgSatisfied==1)
+			repast::RepastProcess::instance()->getScheduleRunner().stop();
+
 
 	//agents move to a random location if unsatisfied
 	it = agents.begin();
